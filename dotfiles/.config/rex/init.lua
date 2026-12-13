@@ -1,4 +1,3 @@
--- 見た目（フォント、サイズ、選択時のコピー）は Rex の設定画面で合わせる。
 -- Terminal font: Berkeley Mono、サイズ 14、Fallback fonts: Kosugi、Copy on selection: on。
 -- このファイルはキーだけを持つ。rex.set は今の Rex では resume rule にしか効かない。
 

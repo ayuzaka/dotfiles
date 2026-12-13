@@ -13,6 +13,15 @@ working_directory = "~"
 stdout_path = "~/Library/Logs/disk-cleanup.log"
 stderr_path = "~/Library/Logs/disk-cleanup.log"
 
+[bootstrap.macos.launchd.agents.rex-open-http]
+# init.lua では URL クリックを受けられない。rex do を常駐させて http(s) を terminal-browser で開く。
+program = "/bin/sh"
+args = ["-c", "export PATH=\"/opt/homebrew/bin:$PATH\"; exec rex do --all \"$HOME/.config/rex/open-http.lua\""]
+run_at_load = true
+keep_alive = true
+stdout_path = "~/Library/Logs/rex-open-http.log"
+stderr_path = "~/Library/Logs/rex-open-http.log"
+
 [bootstrap.macos.launchd.agents.plamo-translate]
 program = "~/.local/share/mise/shims/plamo-translate"
 args = ["server"]

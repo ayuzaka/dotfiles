@@ -1,11 +1,221 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "advisorModel": "opus",
+  "agentPushNotifEnabled": true,
+  "autoMemoryEnabled": false,
   "cleanupPeriodDays": 9999,
-  "env": {
-    "ENABLE_TOOL_SEARCH": "1",
-    "CLAUDE_CODE_NO_FLICKER": "1",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5"
+  "effortLevel": "high",
+  "enabledPlugins": {
+    "chrome-devtools-mcp@chrome-devtools-plugins": true,
+    "claude-security@claude-plugins-official": true,
+    "codex@openai-codex": true,
+    "docker-skills@docker": true,
+    "figma@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "stripe@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
   },
+  "env": {
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5",
+    "ENABLE_TOOL_SEARCH": "1"
+  },
+  "extraKnownMarketplaces": {
+    "chrome-devtools-plugins": {
+      "source": {
+        "repo": "ChromeDevTools/chrome-devtools-mcp",
+        "source": "github"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "repo": "anthropics/claude-plugins-official",
+        "source": "github"
+      }
+    },
+    "docker": {
+      "source": {
+        "repo": "docker/skills",
+        "source": "github"
+      }
+    },
+    "laravel": {
+      "source": {
+        "repo": "laravel/agent-skills",
+        "source": "github"
+      }
+    },
+    "openai-codex": {
+      "source": {
+        "repo": "openai/codex-plugin-cc",
+        "source": "github"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "repo": "DietrichGebert/ponytail",
+        "source": "github"
+      }
+    }
+  },
+  "fallbackModel": [],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
+            "if": "Edit(**/.github/workflows/*.yml)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
+            "if": "Edit(**/.github/workflows/*.yaml)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
+            "if": "Write(**/.github/workflows/*.yml)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
+            "if": "Write(**/.github/workflows/*.yaml)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-shell.sh",
+            "if": "Edit(**/*.sh)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-shell.sh",
+            "if": "Write(**/*.sh)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-markdown.sh",
+            "if": "Edit(**/*.md)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-markdown.sh",
+            "if": "Write(**/*.md)",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(find *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(rm *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(grep *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(git push *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(git reset --hard *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(git clean -fd *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(git clean -f *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(git branch -D *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(git checkout \\. *)",
+            "type": "command"
+          },
+          {
+            "command": "~/.local/bin/guard-commands.sh",
+            "if": "Bash(git restore \\. *)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
+            "if": "Bash(gh issue create *)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
+            "if": "Bash(gh issue edit *)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
+            "if": "Bash(gh issue comment *)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
+            "if": "Bash(gh pr create *)",
+            "type": "command"
+          },
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
+            "if": "Bash(gh pr edit *)",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "$CLAUDE_CONFIG_DIR/hooks/worktree-guard.sh",
+            "statusMessage": "worktree パスを確認中",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "language": "japanese",
+  "outputStyle": "Concise",
   "permissions": {
     "allow": [
       "Bash(codex review:*)",
@@ -38,6 +248,7 @@
       "Bash(tvly search *)",
       "Bash(tvly extract *)"
     ],
+    "defaultMode": "auto",
     "deny": [
       "Bash(git reset:*)",
       "Bash(git clean -f:*)",
@@ -57,224 +268,12 @@
       "Read(**/.ssh/**)",
       "Edit(.env)",
       "NotebookEdit"
-    ],
-    "defaultMode": "auto"
-  },
-  "fallbackModel": [],
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(find *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(rm *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(grep *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(git push *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(git reset --hard *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(git clean -fd *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(git clean -f *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(git branch -D *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(git checkout \\. *)"
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/guard-commands.sh",
-            "if": "Bash(git restore \\. *)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
-            "if": "Bash(gh issue create *)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
-            "if": "Bash(gh issue edit *)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
-            "if": "Bash(gh issue comment *)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
-            "if": "Bash(gh pr create *)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/require-gh-body-file.sh",
-            "if": "Bash(gh pr edit *)"
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/worktree-guard.sh",
-            "statusMessage": "worktree パスを確認中"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
-            "if": "Edit(**/.github/workflows/*.yml)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
-            "if": "Edit(**/.github/workflows/*.yaml)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
-            "if": "Write(**/.github/workflows/*.yml)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-github-actions.sh",
-            "if": "Write(**/.github/workflows/*.yaml)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-shell.sh",
-            "if": "Edit(**/*.sh)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-shell.sh",
-            "if": "Write(**/*.sh)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-markdown.sh",
-            "if": "Edit(**/*.md)"
-          },
-          {
-            "type": "command",
-            "command": "$CLAUDE_CONFIG_DIR/hooks/lint-markdown.sh",
-            "if": "Write(**/*.md)"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash '$CLAUDE_CONFIG_DIR/hooks/herdr-agent-state.sh' session",
-            "timeout": 10
-          }
-        ]
-      }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "$CLAUDE_CONFIG_DIR/statusline.py"
-  },
-  "enabledPlugins": {
-    "security-guidance@claude-plugins-official": true,
-    "claude-security@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "stripe@claude-plugins-official": true,
-    "codex@openai-codex": true,
-    "chrome-devtools-mcp@chrome-devtools-plugins": true,
-    "figma@claude-plugins-official": true,
-    "docker-skills@docker": true
-  },
-  "extraKnownMarketplaces": {
-    "laravel": {
-      "source": {
-        "source": "github",
-        "repo": "laravel/agent-skills"
-      }
-    },
-    "openai-codex": {
-      "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
-      }
-    },
-    "claude-plugins-official": {
-      "source": {
-        "source": "github",
-        "repo": "anthropics/claude-plugins-official"
-      }
-    },
-    "chrome-devtools-plugins": {
-      "source": {
-        "source": "github",
-        "repo": "ChromeDevTools/chrome-devtools-mcp"
-      }
-    },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    },
-    "docker": {
-      "source": {
-        "source": "github",
-        "repo": "docker/skills"
-      }
-    }
-  },
-  "outputStyle": "Concise",
-  "language": "japanese",
-  "effortLevel": "high",
-  "advisorModel": "opus",
   "plansDirectory": ".agents/plans",
-  "autoMemoryEnabled": false,
-  "theme": "auto",
-  "agentPushNotifEnabled": true
+  "statusLine": {
+    "command": "$CLAUDE_CONFIG_DIR/statusline.py",
+    "type": "command"
+  },
+  "theme": "auto"
 }

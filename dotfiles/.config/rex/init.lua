@@ -1,6 +1,3 @@
--- Terminal font: Berkeley Mono、サイズ 14、Fallback fonts: Kosugi、Copy on selection: on。
--- このファイルはキーだけを持つ。rex.set は今の Rex では resume rule にしか効かない。
-
 local function type_line(line)
   return function()
     rex.block.call("com.superlogical.terminal", "write", { data = line .. "\n" })

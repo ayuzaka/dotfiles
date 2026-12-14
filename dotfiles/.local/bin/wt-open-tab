@@ -1,23 +1,13 @@
 #!/bin/bash
-# git-wt hook: open the new checkout as a herdr space (not a Ghostty tab).
+# git-wt hook: open the new worktree as an "owner/repo - branch" Rex session.
+# The first tab is the shell. git-wt runs this with cwd set to the new worktree.
+# The git config line is `wt-open-tab || true`, so a focus failure does not fail git wt.
 set -uo pipefail
 
 dir="$PWD"
 [[ -d "$dir" ]] || exit 0
 
-common_dir="$(git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || exit 0
-repo_root="$(dirname "$common_dir")"
+command -v rex >/dev/null 2>&1 || exit 0
+command -v zsh >/dev/null 2>&1 || exit 0
 
-# herdr server が居ないときは何もしない（hook は || true）
-command -v herdr >/dev/null 2>&1 || exit 0
-herdr status server >/dev/null 2>&1 || exit 0
-
-out="$(herdr worktree open --cwd "$repo_root" --path "$dir" --focus 2>&1)" || exit 0
-case "$out" in
-  *\"error\"*) exit 0 ;;
-esac
-
-# herdr 外から git wt した場合は TUI を attach
-if [[ "${HERDR_ENV:-}" != 1 ]]; then
-  herdr
-fi
+exec zsh -c 'source "$HOME/.config/zsh/git-commands.zsh" && _rex_open_checkout "$1"' _ "$dir"

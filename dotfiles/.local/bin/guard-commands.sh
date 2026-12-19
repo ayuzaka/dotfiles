@@ -14,7 +14,7 @@ if echo "$cmd" | grep -qE '\bfind\b'; then
 fi
 
 # block rm
-if echo "$cmd" | grep -qE '\brm\b'; then
+if echo "$cmd" | grep -qE '(^|[[:space:];&|(])rm([[:space:]]|$)'; then
   jq -n '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"rm is not allowed. Use trash instead. Example: trash file.txt (instead of rm file.txt)"}}'
   exit 0
 fi

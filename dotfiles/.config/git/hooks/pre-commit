@@ -5,6 +5,13 @@ set -u
 # mise-managed tools to PATH.
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 
+# Do not leave pinact's ghtkn integration on when ghtkn is not installed (work):
+# a leftover ~/.config/ghtkn/ghtkn.yaml enables it and fails with
+# "client_id is required".
+if ! command -v ghtkn >/dev/null 2>&1; then
+  export PINACT_GHTKN=false
+fi
+
 workflow_files=()
 dockerfiles=()
 toml_files=()
